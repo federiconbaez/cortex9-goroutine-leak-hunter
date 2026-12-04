@@ -115,7 +115,7 @@ seguidas del binario.
 | Tests | 32 funciones de test (dominio 12, adaptadores 11 con el fuzz, app 5, arquitectura 4), con `-race` |
 | Cobertura de sentencias (`make cover`, `-coverpkg=./internal/...`) | 97,2 % |
 | Fuzzing del parser (`make fuzz`, 30 s) | 1.453.887 ejecuciones en 30 s sin fallas en la última corrida local |
-| Mutation testing (gremlins) | dominio: 108 muertos, 0 vivos, 3 timeouts → 100 % de eficacia (mínimo 100 %); adaptadores: 142 muertos, 10 vivos, 3 timeouts → 93,42 % (mínimo 90 %) |
+| Mutation testing (gremlins) | dominio: 108 muertos, 0 vivos, 3 timeouts → 100 % de eficacia (mínimo 100 %); adaptadores: 134 muertos, 10 vivos, 11 timeouts → 93,06 % (mínimo 90 %); gremlins v0.5.1 con el coeficiente de timeout del CI (10) |
 
 Sobre el mutation testing: los 10 mutantes vivos de los adaptadores están en `sim.go`, el
 generador de escenarios (la aritmética exacta de las rampas y las ondas periódicas, que los tests
