@@ -1,0 +1,100 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: "8.30.1"
+  GREMLINS_VERSION: "v0.5.1"
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: instalar gitleaks
+        run: |
+          scripts/retry.sh 3 curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o "$RUNNER_TEMP/gitleaks.tgz"
+          tar xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks && sudo install "$RUNNER_TEMP/gitleaks" /usr/local/bin/gitleaks
+      - name: gitleaks (historia completa)
+        run: gitleaks git . --no-banner --redact -c .gitleaks.toml
+      - name: datos personales
+        run: scripts/guard-pii.sh
+      - name: autotest de los guards
+        run: scripts/test-guards.sh
+      - name: sin licencia ni marcadores pendientes
+        run: |
+          if ls LICENSE* NOTICE* COPYING* 2>/dev/null; then echo "::error::archivo de licencia"; exit 1; fi
+          if git grep -nIE '(TODO|FIXME|XXX)' -- . ':(exclude).github/workflows/ci.yml'; then echo "::error::marcador pendiente"; exit 1; fi
+      - name: formato e identidad de los commits del PR
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          scripts/check-commits.sh "$BASE..$HEAD"
+          for sha in $(git rev-list "$BASE..$HEAD"); do
+            git log -1 --format=%B "$sha" > msg.txt
+            scripts/check-commit-msg.sh msg.txt || { echo "::error::$sha"; exit 1; }
+          done
+
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.15.0
+      - name: lint (gofmt, vet; la arquitectura la verifica internal/archtest)
+        run: make fmt vet
+      - name: tests (con -race)
+        run: make test
+      - name: cobertura (mínimo 95 %)
+        run: make cover
+      - name: fuzz del parser de perfiles (30 s)
+        run: make fuzz
+
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: demo de aceptación (4 de 4 fugas, sin alertas por ráfagas)
+        run: make demo
+      - name: instalación en un comando
+        run: |
+          GOBIN="$RUNNER_TEMP/inst" go install ./cmd/cx9-goroutine-leak-hunter
+          "$RUNNER_TEMP/inst/cx9-goroutine-leak-hunter" --help
+
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: instalar gremlins
+        run: go install "github.com/go-gremlins/gremlins/cmd/gremlins@${GREMLINS_VERSION}"
+      - name: mutation testing (dominio 100 %, adaptadores 90 %)
+        run: make mutation
