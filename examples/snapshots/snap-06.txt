@@ -1,0 +1,205 @@
+goroutine 1 [running]:
+main.main()
+	/src/shop/main.go:52 +0x1d
+created by runtime.main in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 101 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 102 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 103 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 104 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 105 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 106 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 107 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 108 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 109 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 110 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 111 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 112 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 113 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 114 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 115 [chan receive, 2 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:435 +0x1d
+runtime.chanrecv1(0xc000120000?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:506 +0x1d
+example.com/shop/internal/client.(*Client).watch.func1()
+	/src/shop/internal/client/client.go:88 +0x1d
+created by example.com/shop/internal/client.(*Client).Watch in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 116 [IO wait]:
+internal/poll.runtime_pollWait(0x7f0000000000, 0x72)
+	/usr/local/go/src/runtime/netpoll.go:351 +0x1d
+example.com/shop/internal/server.(*Server).handle(0xc000010000, {0x9a1f00, 0xc000140000})
+	/src/shop/internal/server/server.go:61 +0x1d
+created by example.com/shop/internal/server.(*Server).Serve in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 117 [select]:
+example.com/shop/internal/pool.(*Pool).worker(0xc000020000)
+	/src/shop/internal/pool/pool.go:30 +0x1d
+created by example.com/shop/internal/pool.New in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 118 [select]:
+example.com/shop/internal/pool.(*Pool).worker(0xc000020000)
+	/src/shop/internal/pool/pool.go:30 +0x1d
+created by example.com/shop/internal/pool.New in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 119 [select]:
+example.com/shop/internal/pool.(*Pool).worker(0xc000020000)
+	/src/shop/internal/pool/pool.go:30 +0x1d
+created by example.com/shop/internal/pool.New in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 120 [select]:
+example.com/shop/internal/pool.(*Pool).worker(0xc000020000)
+	/src/shop/internal/pool/pool.go:30 +0x1d
+created by example.com/shop/internal/pool.New in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 121 [select]:
+example.com/shop/internal/pool.(*Pool).worker(0xc000020000)
+	/src/shop/internal/pool/pool.go:30 +0x1d
+created by example.com/shop/internal/pool.New in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 122 [select]:
+example.com/shop/internal/pool.(*Pool).worker(0xc000020000)
+	/src/shop/internal/pool/pool.go:30 +0x1d
+created by example.com/shop/internal/pool.New in goroutine 1
+	/src/shop/main.go:40 +0x55
+
+goroutine 123 [select]:
+example.com/shop/internal/pool.(*Pool).worker(0xc000020000)
+	/src/shop/internal/pool/pool.go:30 +0x1d
+created by example.com/shop/internal/pool.New in goroutine 1
+	/src/shop/main.go:40 +0x55
