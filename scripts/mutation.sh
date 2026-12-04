@@ -5,4 +5,4 @@
 # minutos para que un cuelgue se vea en el log en lugar de cortar el job.
 set -euo pipefail
 timeout 15m gremlins unleash --workers 2 --timeout-coefficient 10 --threshold-efficacy "$1" ./internal/domain
-timeout 15m gremlins unleash --workers 2 --timeout-coefficient 10 --threshold-efficacy "$2" ./internal/adapters
+timeout 15m gremlins unleash --workers 2 --timeout-coefficient 10 --threshold-efficacy "$2" --exclude-files "sim\.go$" ./internal/adapters

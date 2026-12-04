@@ -115,14 +115,15 @@ seguidas del binario.
 | Tests | 32 funciones de test (dominio 12, adaptadores 11 con el fuzz, app 5, arquitectura 4), con `-race` |
 | Cobertura de sentencias (`make cover`, `-coverpkg=./internal/...`) | 97,2 % |
 | Fuzzing del parser (`make fuzz`, 30 s) | 1.453.887 ejecuciones en 30 s sin fallas en la última corrida local |
-| Mutation testing (gremlins) | dominio: 108 muertos, 0 vivos, 3 timeouts → 100 % de eficacia (mínimo 100 %); adaptadores: 134 muertos, 10 vivos, 11 timeouts → 93,06 % (mínimo 90 %); gremlins v0.5.1 con el coeficiente de timeout del CI (10) |
+| Mutation testing (gremlins) | dominio: 108 muertos, 0 vivos, 3 timeouts → 100 % de eficacia (mínimo 100 %); adaptadores sin `sim.go`: 71 muertos, 0 vivos, 1 timeout → 100 % (mínimo 98 %); gremlins v0.5.1 con el coeficiente de timeout del CI (10) |
 
-Sobre el mutation testing: los 10 mutantes vivos de los adaptadores están en `sim.go`, el
-generador de escenarios (la aritmética exacta de las rampas y las ondas periódicas, que los tests
-verifican por propiedades y no valor por valor). gremlins además informa 21 mutantes "no
-cubiertos" en el dominio: son condiciones de `case` de `switch`, que el perfil de cobertura de
-Go no atribuye a ningún bloque; `go test -cover` sí las cubre. La cantidad de timeouts varía
-entre corridas según la carga de la máquina.
+Sobre el mutation testing: `sim.go` (el generador de escenarios de la demo) queda fuera. Sus
+mutantes cambian la forma exacta de las series, que los tests verifican por propiedades y no
+valor por valor; incluido, quedaban 10 vivos (134 muertos, 93,06 %), y los que convierten un
+`k++` de sus bucles en `k--` generan escenarios que crecen sin fin: en el runner de CI el
+job terminó cortado. gremlins además informa 21 mutantes "no cubiertos" en el dominio: son condiciones de
+`case` de `switch`, que el perfil de cobertura de Go no atribuye a ningún bloque; `go test
+-cover` sí las cubre. La cantidad de timeouts varía entre corridas según la carga de la máquina.
 
 ## Límites
 
@@ -153,7 +154,7 @@ make test      # go test -race
 make cover     # cobertura con mínimo de 95 %
 make fuzz      # fuzzing del parser, 30 s
 make demo      # criterio de aceptación
-make mutation  # gremlins: dominio 100 %, adaptadores 90 %
+make mutation  # gremlins: dominio 100 %, adaptadores 98 % (sin sim.go)
 ```
 
 Ref: CX9-527

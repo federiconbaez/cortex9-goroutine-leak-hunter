@@ -96,5 +96,5 @@ jobs:
           go-version-file: go.mod
       - name: instalar gremlins
         run: go install "github.com/go-gremlins/gremlins/cmd/gremlins@${GREMLINS_VERSION}"
-      - name: mutation testing (dominio 100 %, adaptadores 90 %)
+      - name: mutation testing (dominio 100 %, adaptadores 98 % sin el simulador)
         run: make mutation

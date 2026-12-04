@@ -1,7 +1,7 @@
 .PHONY: all fmt vet golangci lint test fuzz cover demo mutation install
 MIN_COVER ?= 95
 MIN_EFFICACY_DOMAIN ?= 100
-MIN_EFFICACY_ADAPTERS ?= 90
+MIN_EFFICACY_ADAPTERS ?= 98
 BIN := bin/cx9-goroutine-leak-hunter
 
 all: lint test demo
