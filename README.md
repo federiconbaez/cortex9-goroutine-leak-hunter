@@ -123,7 +123,9 @@ valor por valor; incluido, quedaban 10 vivos (134 muertos, 93,06 %), y los que c
 `k++` de sus bucles en `k--` generan escenarios que crecen sin fin: en el runner de CI el
 job terminó cortado. gremlins además informa 21 mutantes "no cubiertos" en el dominio: son condiciones de
 `case` de `switch`, que el perfil de cobertura de Go no atribuye a ningún bloque; `go test
--cover` sí las cubre. La cantidad de timeouts varía entre corridas según la carga de la máquina.
+-cover` sí las cubre. gremlins 0.5 sale con código 0 aunque la eficacia quede debajo de
+`--threshold-efficacy`, así que `scripts/mutation.sh` lee el resumen y falla por su cuenta. La
+cantidad de timeouts varía entre corridas según la carga de la máquina.
 
 ## Límites
 
